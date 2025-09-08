@@ -1,25 +1,27 @@
-import { Image } from "expo-image";
+import { Link } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Index() {
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        margin: 0,
-      }}
-    >
+    <SafeAreaView>
+      <View>
       <Text style={customize.header}>Welcome ISI 4 FR</Text>
+      <Link href={"/views/about"} style={{color:"blue"}}>A propos de moi</Link>
       <ScrollView horizontal>
-        <Image style={{
-          minHeight: 200,
-          shadowColor: "blue"
-        }}>
-
-        </Image>
+        <Text style={customize.sizeText}></Text>
+        <Text style={customize.sizeText}></Text>
+        <Text style={customize.sizeText}></Text>
+        <Text style={customize.sizeText}></Text>
+        <Text style={customize.sizeText}></Text>
+        <Text style={customize.sizeText}></Text>
+        <Text style={customize.sizeText}></Text>
+        <Text style={customize.sizeText}></Text>
+        <Text style={customize.sizeText}></Text>
+        <Text style={customize.sizeText}></Text>
+        <Text style={customize.sizeText}></Text>
+        <Text></Text>
       </ScrollView>
       <ScrollView>
         <Text>Developpement Mobile</Text>
@@ -82,6 +84,7 @@ export default function Index() {
         <Text>Developpement Mobile</Text>
       </ScrollView>
     </View>
+  </SafeAreaView>
   );
 }
 const customize = StyleSheet.create({
@@ -89,5 +92,11 @@ const customize = StyleSheet.create({
     fontSize: 20,
     fontWeight: 300,
     color: "red"
+  },
+  sizeText:{
+    minHeight: 50, 
+    minWidth: 50,
+    backgroundColor:"red",
+    marginRight: 10
   }
 })
