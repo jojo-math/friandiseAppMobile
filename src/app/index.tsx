@@ -1,5 +1,5 @@
 import { Link } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { Button, Pressable, StyleSheet, Text, View } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -9,6 +9,10 @@ export default function Index() {
       <View>
       <Text style={customize.header}>Welcome ISI 4 FR</Text>
       <Link href={"/views/about"} style={{color:"blue"}}>A propos de moi</Link>
+      <Button title="Hello isi" onPress={()=>{alert("Hello class")}}></Button>
+      <Pressable onPress={()=>{console.log("We are going to dinner")}}>
+        <Text>Welcome ISI 4 FR</Text>
+      </Pressable>
       <ScrollView horizontal>
         <Text style={customize.sizeText}></Text>
         <Text style={customize.sizeText}></Text>

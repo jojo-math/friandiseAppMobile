@@ -7,7 +7,7 @@ export default function About() {
   return (
     <View>
         <Text style={{color:"red", textAlign:"center", fontSize:20}}> A propos de moi</Text>
-        <ScrollView horizontal>
+        <ScrollView horizontal >
             <Image source={bgAbout} style={customizeImage.sizeImage}></Image>
             <Image source={bgAbout2} style={customizeImage.sizeImage}></Image>
             <Image source={bgAbout} style={customizeImage.sizeImage}></Image>
