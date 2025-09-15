@@ -14,7 +14,12 @@ export default function Index() {
         <Text>Welcome ISI 4 FR</Text>
       </Pressable>
       <Button title="Hello ISI 4 FR" onPress={()=>{Alert.alert("FriandiseApp","Welcome to ISI 4 FR")}} color="black"/>
-      
+      <Button title="Hello ISI 4 FR" onPress={()=>{Alert.alert(
+        "FriandiseApp",
+        "Welcome to ISI 4 FR",
+        [{text:'Annuler',onPress:()=>(console.log("Canceled"))},
+        {text:'Confirmer',onPress:()=>(Alert.alert("One Piece","Welcome Luffy"))}])}} color="blue"/>
+        
       <ScrollView horizontal>
         <Text style={customize.sizeText}></Text>
         <Text style={customize.sizeText}></Text>
@@ -28,6 +33,7 @@ export default function Index() {
         <Text style={customize.sizeText}></Text>
         <Text style={customize.sizeText}></Text>
         <Text></Text>
+        
       </ScrollView>
       <ScrollView>
         <Text>Developpement Mobile</Text>
