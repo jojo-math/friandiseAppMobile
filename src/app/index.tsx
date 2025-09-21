@@ -2,13 +2,16 @@ import { Link } from "expo-router";
 import { Alert, Button, Pressable, StyleSheet, Text, View } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
+import "../../global.css";
 
 export default function Index() {
   return (
     <SafeAreaView>
       <View>
-      <Text style={customize.header}>Welcome ISI 4 FR</Text>
+      <Text style={customize.header}>Welcome ISI 4 FR</Text><br/>
       <Link href={"/views/about"} style={{color:"blue"}}>A propos de moi</Link>
+      <Link href={"/views/td1"} style={{color:"green"}} className="text-xl font-bold text-blue-500">Voyage</Link>
+      <Text className="text-xl font-bold text-blue-500">Developpement Mobile</Text>
       <Button title="Hello isi" onPress={()=>{alert("Hello class")}}></Button>
       <Pressable onPress={()=>{console.log("We are going to dinner")}}>
         <Text>Welcome ISI 4 FR</Text>
