@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import React from 'react';
 import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
-import { FlatList, ScrollView } from 'react-native-gesture-handler';
+import { FlatList, Pressable, ScrollView } from 'react-native-gesture-handler';
 import "../../../global.css";
 
 const vehiculesList = [
@@ -67,6 +67,18 @@ type Lieu = {
   ville: string
 }
 
+const LieuCard = (lieu: Lieu) => {
+  return (
+    <View style={{backgroundColor:"white", padding:10, borderRadius:10, gap:5, width:200}}>
+      <Pressable onPress={()=>{ alert("We are going to diner")}}>
+        <Text>Adresse: {lieu.adresse}</Text>
+      <Text>Ville: {lieu.ville}</Text>
+      <Image source={lieu.photo} style={{width:200, height:100}}/>
+      </Pressable>
+    </View>      
+  );
+}
+
 export default function travel() {
   return (
     <SafeAreaView style={styles.container}>
@@ -76,7 +88,7 @@ export default function travel() {
         contentContainerStyle={styles.scrollContent}
       >
         <Text className="text-2xl font-bold text-blue-500" style={{textAlign:"center", marginTop:20}}>Véhicules</Text>
-        {/* Galerie horizontale */}
+        {/* Galerie horizontale : véhicules */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -93,6 +105,20 @@ export default function travel() {
         renderItem={({item})=><VehiculeCard {...item}/>}
         keyExtractor={(item, index)=>index.toString()}
         />
+        </ScrollView>
+        {/* Galerie verticale : lieux */}
+        <Text className="text-2xl font-bold text-blue-500" style={{textAlign:"center", marginTop:20}}>Lieux</Text>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          snapToInterval={240} // Largeur de l'image + marge + hauteur de texte
+          snapToAlignment="start"
+          decelerationRate="fast"
+          >
+            <FlatList
+            data={lieuxList}
+            renderItem={({item}) => <LieuCard {...item}/>}
+            keyExtractor={(item, index) => index.toString()}
+            />
         </ScrollView>
       </ScrollView>
     </SafeAreaView>
