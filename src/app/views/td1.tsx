@@ -1,14 +1,12 @@
 import LieuCard from "@/components/LieuCard";
 import VehiculeCard from "@/components/VehiculeCard";
-import { useActionSheet } from "@expo/react-native-action-sheet";
+import { ActionSheetOptions, useActionSheet } from "@expo/react-native-action-sheet";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Image } from 'expo-image';
 import React from 'react';
 import { Alert, Button, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { FlatList, ScrollView } from 'react-native-gesture-handler';
 import "../../../global.css";
-
-
 
 const vehiculesList = [
   {
@@ -49,17 +47,37 @@ const lieuxList = [
   }
 ];
 
+
+const objOptions: ActionSheetOptions ={
+  title: "Que voulez-vous faire ?",
+  message:"Choisissez une option :",
+  options: ["Supprimer", "Enrgistrer", "Annuler"],
+  cancelButtonIndex: 2,
+}
+
+
+function handleActions(elt?:number){
+  if (elt === 0){
+    return alert("Supprimee")
+  }
+  else if (elt === 1)
+    return alert("Action terminee")
+  else
+    return alert("Action annulee")
+}
+
+
 export default function Travel() {
   const { showActionSheetWithOptions } = useActionSheet();
   const displayActionSheet = () => {
     const options = ["Supprimer", "Enrgistrer", "Annuler"];
-    showActionSheetWithOptions(ActionSheetButton, Callback);
+    showActionSheetWithOptions(objOptions, handleActions);
   };
   return (
     <SafeAreaView style={styles.container}>
       <Pressable onPress={displayActionSheet}>
-        <Text style={{textAlign:"center", margin:10, fontSize:20, color:"blue"}}>Options</Text>
         <Ionicons name="options" size={30} color="blue" style={{textAlign:"center"}}/>
+        <Text style={{textAlign:"center", margin:10, fontSize:20, color:"blue"}}>Options</Text>
       </Pressable>
       {/* Contenu principal scrollable */}
       <ScrollView
@@ -126,3 +144,4 @@ const styles = StyleSheet.create({
     justifyContent:"center", alignItems:"center"
   }
 })
+
