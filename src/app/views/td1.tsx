@@ -1,8 +1,13 @@
+import LieuCard from "@/components/LieuCard";
+import VehiculeCard from "@/components/VehiculeCard";
+import { useActionSheet } from "@expo/react-native-action-sheet";
 import { Image } from 'expo-image';
 import React from 'react';
 import { Alert, Button, SafeAreaView, StyleSheet, Text, View } from 'react-native';
-import { FlatList, Pressable, ScrollView } from 'react-native-gesture-handler';
+import { FlatList, ScrollView } from 'react-native-gesture-handler';
 import "../../../global.css";
+
+
 
 const vehiculesList = [
   {
@@ -25,24 +30,6 @@ const vehiculesList = [
   }
 ];
 
-type Vehicule = {
-  photo: string,
-  marque: string,
-  modele: string,
-  nbCh: number,
-}
-
-const VehiculeCard = (vehicule: Vehicule) => {
-  return (
-    <View style={{backgroundColor:"white", padding:10, borderRadius:10, gap:5, width:200}}>
-          <Text>Marque: {vehicule.marque}</Text>
-      <Text>Modele: {vehicule.modele}</Text>
-      <Text>Nombre de chevaux: {vehicule.nbCh}</Text>
-      <Image source={vehicule.photo} style={{width:200, height:100}}/>
-    </View>      
-  );
-}
-
 const lieuxList = [
   {
     photo: "https://cdn.pixabay.com/photo/2015/04/23/22/00/tree-736885_1280.jpg",
@@ -61,64 +48,17 @@ const lieuxList = [
   }
 ];
 
-type Lieu = {
-  photo: string,
-  adresse: string,
-  ville: string
-}
-
-const LieuCard = (lieu: Lieu) => {
-  return (
-    <View style={{backgroundColor:"white", padding:10, borderRadius:10, gap:5, width:200, borderEndEndRadius:50}}>
-      <Pressable onPress={showAlert}>
-        <Image source={lieu.photo} style={{width:200, height:100}}/>
-        <Text>Adresse: {lieu.adresse}</Text>
-        <Text>Ville: {lieu.ville}</Text>
-      </Pressable>
-    </View>      
-  );
-}
-
-// boutons Alert
-const showAlert = () =>
-  Alert.alert(
-    'Options',
-    'My Alert Msg',
-    [
-      {
-        text: 'Annuler',
-        onPress: () => Alert.alert('Annulé'),
-        style: 'cancel',
-      },
-      {
-        text: `S'y rendre`,
-        onPress: () => Alert.alert('Bon voyage!'),
-        style: 'cancel',
-      },
-      {
-        text: 'Plus tard',
-        onPress: () => Alert.alert('Nous vous rappellerons plus tard'),
-        style: 'cancel',
-      },
-    ],
-    {
-      cancelable: true,
-      onDismiss: () =>
-        Alert.alert(
-          `N'hésitez pas à choisir votre destination.`,
-        ),
-    },
-  );
-
 export default function travel() {
   return (
     <SafeAreaView style={styles.container}>
+      
       {/* Contenu principal scrollable */}
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-        <Text className="text-2xl font-bold text-blue-500" style={{textAlign:"center", marginTop:20}}>Véhicules</Text>
+        <Text className="text-2xl font-bold text-blue-500" style={{textAlign:"center", marginTop:20}}>
+          Véhicules</Text>
         {/* Galerie horizontale : véhicules */}
         
           <FlatList
@@ -137,12 +77,14 @@ export default function travel() {
           snapToAlignment="start"
           decelerationRate="fast"
           >
-            <FlatList
-            style={styles.voitureContent}
-            data={lieuxList}
-            renderItem={({item}) => <LieuCard {...item}/>}
-            keyExtractor={(item, index) => index.toString()}
-            />
+            <View>
+              <FlatList
+              style={styles.voitureContent}
+              data={lieuxList}
+              renderItem={({item}) => <LieuCard {...item}/>}
+              keyExtractor={(item, index) => index.toString()}
+              />
+            </View>
         </ScrollView>
         <Text className="text-2xl font-bold text-blue-500" style={{textAlign:"center", marginTop:20}}>Carte de Voyage</Text>
         <View style={styles.voyageContent}>
@@ -175,3 +117,5 @@ const styles = StyleSheet.create({
     justifyContent:"center", alignItems:"center"
   }
 })
+
+const { showActionSheetWithOptions } = useActionSheet();
