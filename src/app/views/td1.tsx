@@ -70,10 +70,10 @@ type Lieu = {
 const LieuCard = (lieu: Lieu) => {
   return (
     <View style={{backgroundColor:"white", padding:10, borderRadius:10, gap:5, width:200, borderEndEndRadius:50}}>
-      <Image source={lieu.photo} style={{width:200, height:100}}/>
       <Pressable onPress={showAlert}>
-      <Text>Adresse: {lieu.adresse}</Text>
-      <Text>Ville: {lieu.ville}</Text>
+        <Image source={lieu.photo} style={{width:200, height:100}}/>
+        <Text>Adresse: {lieu.adresse}</Text>
+        <Text>Ville: {lieu.ville}</Text>
       </Pressable>
     </View>      
   );
@@ -92,12 +92,12 @@ const showAlert = () =>
       },
       {
         text: `S'y rendre`,
-        onPress: () => Alert.alert('Cancel Pressed'),
+        onPress: () => Alert.alert('Bon voyage!'),
         style: 'cancel',
       },
       {
         text: 'Plus tard',
-        onPress: () => Alert.alert('Cancel Pressed'),
+        onPress: () => Alert.alert('Nous vous rappellerons plus tard'),
         style: 'cancel',
       },
     ],
@@ -105,7 +105,7 @@ const showAlert = () =>
       cancelable: true,
       onDismiss: () =>
         Alert.alert(
-          'N hesitez pas a choisir votre desstination.',
+          `N'hésitez pas à choisir votre destination.`,
         ),
     },
   );
@@ -120,14 +120,7 @@ export default function travel() {
       >
         <Text className="text-2xl font-bold text-blue-500" style={{textAlign:"center", marginTop:20}}>Véhicules</Text>
         {/* Galerie horizontale : véhicules */}
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          snapToInterval={240} // Largeur de l'image + marge
-          snapToAlignment="start"
-          decelerationRate="fast"
-          contentContainerStyle={styles.imageRow}
-        >
+        
           <FlatList
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -136,7 +129,6 @@ export default function travel() {
         renderItem={({item})=><VehiculeCard {...item}/>}
         keyExtractor={(item, index)=>index.toString()}
         />
-        </ScrollView>
         {/* Galerie verticale : lieux */}
         <Text className="text-2xl font-bold text-blue-500" style={{textAlign:"center", marginTop:20}}>Lieux</Text>
         <ScrollView
@@ -146,6 +138,7 @@ export default function travel() {
           decelerationRate="fast"
           >
             <FlatList
+            style={styles.voitureContent}
             data={lieuxList}
             renderItem={({item}) => <LieuCard {...item}/>}
             keyExtractor={(item, index) => index.toString()}
@@ -171,7 +164,9 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#F9FAFB" },
   imageRow: { paddingHorizontal: 16, gap: 16, marginVertical: 16 },
   scrollContent: { paddingBottom: 100 },
-
+  voitureContent:{
+    width:"100%", margin:'auto'
+  },
   voyageContent:{
     width:"90%",
     backgroundColor:"white", padding:10, borderRadius:10, gap:5, margin:10, 
