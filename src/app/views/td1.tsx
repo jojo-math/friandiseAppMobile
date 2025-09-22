@@ -1,9 +1,10 @@
 import LieuCard from "@/components/LieuCard";
 import VehiculeCard from "@/components/VehiculeCard";
 import { useActionSheet } from "@expo/react-native-action-sheet";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Image } from 'expo-image';
 import React from 'react';
-import { Alert, Button, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Button, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { FlatList, ScrollView } from 'react-native-gesture-handler';
 import "../../../global.css";
 
@@ -48,10 +49,18 @@ const lieuxList = [
   }
 ];
 
-export default function travel() {
+export default function Travel() {
+  const { showActionSheetWithOptions } = useActionSheet();
+  const displayActionSheet = () => {
+    const options = ["Supprimer", "Enrgistrer", "Annuler"];
+    showActionSheetWithOptions(ActionSheetButton, Callback);
+  };
   return (
     <SafeAreaView style={styles.container}>
-      
+      <Pressable onPress={displayActionSheet}>
+        <Text style={{textAlign:"center", margin:10, fontSize:20, color:"blue"}}>Options</Text>
+        <Ionicons name="options" size={30} color="blue" style={{textAlign:"center"}}/>
+      </Pressable>
       {/* Contenu principal scrollable */}
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -117,5 +126,3 @@ const styles = StyleSheet.create({
     justifyContent:"center", alignItems:"center"
   }
 })
-
-const { showActionSheetWithOptions } = useActionSheet();
