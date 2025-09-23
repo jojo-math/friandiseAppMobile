@@ -2,10 +2,11 @@ import LieuCard from "@/components/LieuCard";
 import VehiculeCard from "@/components/VehiculeCard";
 import { ActionSheetOptions, useActionSheet } from "@expo/react-native-action-sheet";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import { Image } from 'expo-image';
 import React from 'react';
 import { Alert, Button, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
-import { FlatList, ScrollView } from 'react-native-gesture-handler';
+import { FlatList, GestureHandlerRootView, ScrollView } from 'react-native-gesture-handler';
 import "../../../global.css";
 
 const vehiculesList = [
@@ -70,11 +71,23 @@ function handleActions(elt?:number){
 export default function Travel() {
   const { showActionSheetWithOptions } = useActionSheet();
   const displayActionSheet = () => {
-    const options = ["Supprimer", "Enrgistrer", "Annuler"];
+    // const options = ["Supprimer", "Enrgistrer", "Annuler"];
     showActionSheetWithOptions(objOptions, handleActions);
   };
   return (
     <SafeAreaView style={styles.container}>
+      <GestureHandlerRootView>
+        <BottomSheet
+        snapPoints={['10%','20%']}
+        index={0}>
+          <BottomSheetView>
+            <View style={{alignItems:"center", margin:10}}>
+              <Ionicons name="airplane" size={50} color="blue"/>
+              <Text>Welcome ISI</Text>
+            </View>
+          </BottomSheetView>
+        </BottomSheet>
+        {/* Action Sheet */}
       <Pressable onPress={displayActionSheet}>
         <Ionicons name="options" size={30} color="blue" style={{textAlign:"center"}}/>
         <Text style={{textAlign:"center", margin:10, fontSize:20, color:"blue"}}>Options</Text>
@@ -125,6 +138,7 @@ export default function Travel() {
           </View>
         </View>
       </ScrollView>
+      </GestureHandlerRootView>
     </SafeAreaView>
   )
 }

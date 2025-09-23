@@ -40,66 +40,6 @@ export default function Index() {
         <Text></Text>
         
       </ScrollView>
-      <ScrollView>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-        <Text>Developpement Mobile</Text>
-      </ScrollView>
     </View>
   </SafeAreaView>
   );
