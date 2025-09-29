@@ -78,12 +78,12 @@ export default function Travel() {
     <SafeAreaView style={styles.container}>
       <GestureHandlerRootView>
         <BottomSheet
-        snapPoints={['10%','20%']}
+        snapPoints={['50%','20%']}
         index={0}>
           <BottomSheetView>
             <View style={{alignItems:"center", margin:10}}>
               <Ionicons name="airplane" size={50} color="blue"/>
-              <Text>Welcome ISI</Text>
+              <Text className="text-2xl blur-2xl shadow-slate-400">Welcome ISI</Text>
             </View>
           </BottomSheetView>
         </BottomSheet>
@@ -97,6 +97,7 @@ export default function Travel() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
+        <Text className="text-2xl  text-center bg-green-500 m-1 mx-40">Welcome ISI</Text>
         <Text className="text-2xl font-bold text-blue-500" style={{textAlign:"center", marginTop:20}}>
           Véhicules</Text>
         {/* Galerie horizontale : véhicules */}
