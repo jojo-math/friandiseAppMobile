@@ -88,10 +88,12 @@ export default function Travel() {
           </BottomSheetView>
         </BottomSheet>
         {/* Action Sheet */}
-      <Pressable onPress={displayActionSheet}>
-        <Ionicons name="options" size={30} color="blue" style={{textAlign:"center"}}/>
-        <Text style={{textAlign:"center", margin:10, fontSize:20, color:"blue"}}>Options</Text>
-      </Pressable>
+      <View className="flex max-w-[20vh] justify-center items-center">
+        <Pressable onPress={displayActionSheet} className="items-center">
+          <Ionicons name="options" size={30} color="blue" style={{textAlign:"center"}}/>
+          <Text style={{textAlign:"center", margin:10, fontSize:20, color:"blue"}}>Options</Text>
+        </Pressable>
+      </View>
       {/* Contenu principal scrollable */}
       <ScrollView
         showsVerticalScrollIndicator={false}
