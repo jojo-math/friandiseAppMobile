@@ -88,7 +88,7 @@ export default function Travel() {
           </BottomSheetView>
         </BottomSheet>
         {/* Action Sheet */}
-      <View className="flex max-w-[20vh] justify-center items-center">
+      <View className="flex max-w-[20vh] justify-center items-center float-right">
         <Pressable onPress={displayActionSheet} className="items-center">
           <Ionicons name="options" size={30} color="blue" style={{textAlign:"center"}}/>
           <Text style={{textAlign:"center", margin:10, fontSize:20, color:"blue"}}>Options</Text>
@@ -99,7 +99,7 @@ export default function Travel() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-        <Text className="text-2xl  text-center bg-green-500 m-1 mx-40">Welcome ISI</Text>
+        <Text className="dark:bg-black dark:text-white text-2xl rounded-2xl text-center bg-green-500 m-1 mx-40">Welcome ISI</Text>
         <Text className="text-2xl font-bold text-blue-500" style={{textAlign:"center", marginTop:20}}>
           Véhicules</Text>
         {/* Galerie horizontale : véhicules */}

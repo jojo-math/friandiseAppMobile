@@ -1,8 +1,8 @@
+import "@/global.css";
 import { Link } from "expo-router";
 import { Alert, Button, Pressable, StyleSheet, Text, View } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
-import "../../global.css";
 
 export default function Index() {
   return (
