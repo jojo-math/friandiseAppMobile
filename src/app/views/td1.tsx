@@ -9,7 +9,7 @@ import { Alert, Button, Pressable, SafeAreaView, StyleSheet, Text, View } from '
 import { FlatList, GestureHandlerRootView, ScrollView } from 'react-native-gesture-handler';
 import "../../../global.css";
 
-const vehiculesList = [
+export const vehiculesList = [
   {
     photo: "https://cdn.pixabay.com/photo/2015/04/23/22/00/tree-736885_1280.jpg",
     marque: "Toyota",
