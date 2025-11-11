@@ -1,5 +1,6 @@
 import { ActionSheetProvider } from '@expo/react-native-action-sheet';
 import { Stack } from "expo-router";
+import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 // import { Drawer } from '@react-navigation/drawer';
 
@@ -19,3 +20,9 @@ function RootLayout() {
 }
 
 export default RootLayout;
+const styles = StyleSheet.create({
+  titleContainer:{
+    flex:1,
+    alignContent:'center'
+  }
+});

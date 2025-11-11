@@ -1,10 +1,9 @@
-import LieuCard from "@/src/components/LieuCard";
-import VehiculeCard from "@/src/components/VehiculeCard";
+import LieuCard from "@/src-cours/components/LieuCard";
+import VehiculeCard from "@/src-cours/components/VehiculeCard";
 import { ActionSheetOptions, useActionSheet } from "@expo/react-native-action-sheet";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import { Image } from 'expo-image';
-import React from 'react';
 import { Alert, Button, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { FlatList, GestureHandlerRootView, ScrollView } from 'react-native-gesture-handler';
 import "../../../global.css";
